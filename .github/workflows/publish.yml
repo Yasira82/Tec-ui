@@ -70,14 +70,8 @@ jobs:
           node-version: '22'
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Cache node_modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: ${{ runner.os }}-ui-${{ hashFiles('package-lock.json') }}
-          restore-keys: ${{ runner.os }}-ui-
-
-      - run: npm install
+      # A clean install from the lockfile — nothing restored from a cache.
+      - run: npm ci
 
       - run: npm run build
 
